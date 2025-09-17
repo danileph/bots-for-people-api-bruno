@@ -1,0 +1,29 @@
+meta {
+  name: Upload
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://kuleshin.bachatamap.ru/api/v1/postImages
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjQ1OTY3ODE0OSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJEYW5pbCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL3N1cm5hbWUiOiJFZnJlbW92IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc1NzU5ODU0MSwiZXhwIjoxNzU3NjAyMTQxfQ.aFrrLlmNTL2lq3sI3FsYqT_zuAR9VZNTshjNMu2rAwc
+}
+
+body:multipart-form {
+  Images: @file(C:\Users\Danil\Downloads\mock-image.jpg)
+  Model: '''
+    {
+      "botId": 6562756875,
+      "rid": "68169846947843"
+    }
+  '''
+}
+
+body:file {
+  file: @file(C:\Users\Danil\Downloads\mock-image.jpg) @contentType(image/jpeg)
+}
